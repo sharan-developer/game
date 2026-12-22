@@ -1,0 +1,53 @@
+*{box-sizing:border-box}
+body{background:#10082b;color:white;font: bold 16px Arial,sans-serif;overflow:hidden;user-select:none;touch-action:none}
+canvas,main{width:100%;height:100dvh;position:absolute;inset:0}
+header,footer,h1{position:absolute;left:50%;transform:translateX(-50%);margin:0;white-space:nowrap;text-align:center}
+header{top:3%;display:flex;align-items:center;gap:2vw;font:bold clamp(18px,3vh,30px) Arial}
+header div{min-width:min(25vw,140px);text-shadow:0 2px 5px #120525}
+small{display:block;color:#83faff;font-size:10px;letter-spacing:2px;margin-bottom:3px}
+em{font-size:.65em}
+i{display:inline-block;width:.75em;height:.75em;border-radius:50%;background:orange;border:3px solid #fff079;box-shadow:0 0 12px orange}
+h1{top:13%;font:italic 1000 min(14vh,16vw) /1 'Arial Black',Arial;letter-spacing:-.075em;-webkit-text-stroke:.025em white;text-shadow:0 .055em #7f32bd,0 .1em #240e50,0 0 .35em #c538ff}
+span{color:#ff399a;-webkit-text-stroke:.025em #ff83ba}
+footer{bottom:4%}
+button{cursor:pointer;background:#ffe646;color:#270f45;border:2px solid #fff597;border-radius:14px;box-shadow:0 5px #ed8419,0 0 26px #ff9e3155;padding:0 2em;height:min(8vh,64px);font:italic 1000 clamp(15px,2.6vh,25px) Arial;letter-spacing:1px}
+button:hover{filter:brightness(1.13)}
+button:active{transform:translateY(3px)}
+header button{padding:0;width:38px;height:38px;border-radius:50%;font: bold 16px Arial;background:#271847;color:white;border-color:#9060bc;box-shadow:none}
+aside,p{margin:3vh 0 0;font-size:clamp(12px,2vh,16px);text-shadow:0 1px 4px black}
+b{display:inline-block;padding:2px 6px;border:1px solid #c4b6ee;border-radius:5px;background:#21153a;margin-right:3px}
+p{display:none}
+@media(pointer:coarse){aside{display:none}p{display:block}}
+nav{display:flex;justify-content:center;gap:clamp(10px,2vw,24px)}
+nav button{padding:0 min(4vw,2em);font-size:min(4vw,2.6vh,25px)}
+.second{background:#70fbff;box-shadow:0 5px #1698cc,0 0 26px #2bb7ff66;border-color:#caffff}
+.duel::before{content:'';position:absolute;top:0;bottom:0;left:50%;transform:translateX(-50%);width:4px;background:#150a36;box-shadow:-2px 0 #70fbff,2px 0 #ff399a;pointer-events:none}
+.duel header{width:100%;justify-content:space-around;gap:0}
+.duel header button{position:absolute;left:50%;transform:translateX(-50%)}
+.duel small{font-size:clamp(11px,1.8vh,18px)}
+.score:nth-child(2) small{color:#ff78bd}
+strong{font-size:.8em;color:white}
+output{position:absolute;bottom:2%;left:50%;transform:translateX(-50%);background:#1c0e39;padding:5px 12px;border-radius:16px}
+.duel footer{bottom:3%;background:#13092ee6;padding:1.6vh 4vw;border-radius:18px}
+.duel footer aside,.duel footer p{margin-top:1.6vh}
+section{font-size:clamp(11px,1.65vh,16px);margin-top:1vh;color:#d3c9ef}
+.duel:has(footer) output{bottom:auto;top:10%;font-size:13px}
+.duel h1{top:15%;font-size:min(11vh,15vw)}
+@media(pointer:coarse){strong{display:none}}
+canvas{z-index:0}
+.duel::before{z-index:1}
+.duel :is(header,footer,h1,output){z-index:2}
+.online{background:#ff55ae;border-color:#ffb4e2;color:white;box-shadow:0 5px #af2676}
+nav button{padding-inline:min(2.7vw,36px)}
+.lobby{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:min(92vw,400px);padding:clamp(16px,4vh,36px) 20px;text-align:center;background:#170e35f5;border:1px solid #a47af7;border-radius:22px;box-shadow:0 15px 65px #100624aa;max-height:96dvh;overflow:auto}
+.lobby h2{margin:1.5vh 0 3vh;font:italic 900 min(4vh,8vw) Arial}
+.lobby button{font-size:16px;padding:0 16px;width:100%;height:clamp(36px,7vh,52px)}
+.lobby section{margin-top:22px;font-size:15px}
+.lobby form{display:flex;gap:12px;margin-top:14px}
+.lobby input{min-width:0;width:100%;background:#0e0925;color:white;text-align:center;border:1px solid #8869bd;border-radius:12px;font:bold min(6vw,24px) monospace;letter-spacing:3px;user-select:text}
+.lobby form button{width:34%}
+.lobby .back{background:none;border:none;color:#85faff;font:600 15px Arial;box-shadow:none;margin-top:16px;height:32px}
+code{display:block;font:bold min(12vw,52px) monospace;color:#ffe646;letter-spacing:.1em;user-select:all}
+[role=alert]{color:#ff8fc3}
+button:disabled{cursor:default;opacity:.65}
+@media(max-width:480px){nav{gap:7px}nav button{font-size:3.6vw;letter-spacing:0}}
