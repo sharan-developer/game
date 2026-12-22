@@ -1,8 +1,8 @@
-export const player=()=>({x:0,target:0,jump:0,slide:0,coins:0,crashed:false})
+export const player=()=>({x:0,target:0,jump:0,slide:0,hens:0,crashed:false})
 export function race(duel){
  const players=duel?[player(),player()]:[player()]
  const objects=[]
- for(let z=6;z<24;z+=4)objects.push({z,l:0,type:'coin'})
+ for(let z=6;z<24;z+=4)objects.push({z,l:0,type:'hen'})
  return {players,objects,distance:0,next:32}
 }
 export function move(p,key){
@@ -26,7 +26,7 @@ export function tick(state,dt){
    const type=next===32?'jump':['jump','slide','wall'][Math.floor(Math.random()*3)]
    objects.push({z,l,type})
    if(distance>80)objects.push({z,l:l===1?0:l+1,type:'wall'})
-   for(let i=1;i<=3;i++)objects.push({z:z+i*4,l:l===-1?1:-1,type:'coin'})
+   for(let i=1;i<=3;i++)objects.push({z:z+i*4,l:l===-1?1:-1,type:'hen'})
    next+=Math.max(21,speed*1.4)
   }
   for(const o of objects){
@@ -34,8 +34,8 @@ export function tick(state,dt){
    o.checked=true
    players.forEach((p,i)=>{
     if(Math.abs(o.l-p.x)>.54)return
-    if(o.type==='coin'){
-     p.coins++
+    if(o.type==='hen'){
+     p.hens++
      o.taken??=[]
      o.taken.push(i)
     }else if(!(o.type==='jump'&&lift(p.jump)>.35||o.type==='slide'&&p.slide)){
